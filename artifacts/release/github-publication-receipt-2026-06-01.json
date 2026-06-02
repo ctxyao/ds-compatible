@@ -1,6 +1,7 @@
 {
   "schema_id": "ds-compatible.github-publication-receipt/v0",
   "published_at": "2026-06-02T02:57:34Z",
+  "last_verified_at": "2026-06-02T03:04:02Z",
   "repository": {
     "full_name": "ctxyao/ds-compatible",
     "html_url": "https://github.com/ctxyao/ds-compatible",
@@ -17,26 +18,26 @@
   "assets": [
     {
       "name": "ds_compatible-0.1.0-py3-none-any.whl",
-      "bytes": 58954,
-      "digest": "sha256:3802c57cd145f09996651708f4eb5655924bdf2b77b430cee6e9153d10483336",
+      "bytes": 59043,
+      "digest": "sha256:b40433e2e9dfce0b791aefbb34c6327c46704ba73b7bc63a5d1dff667371be10",
       "download_url": "https://github.com/ctxyao/ds-compatible/releases/download/v0.1.0/ds_compatible-0.1.0-py3-none-any.whl"
     },
     {
       "name": "ds-compatible-0.1.0.tar.gz",
-      "bytes": 64782,
-      "digest": "sha256:d58f01ddc71a370de9c4de2672af8f1f295fec282f7ec6d6f356642678964c1f",
+      "bytes": 68238,
+      "digest": "sha256:2a649d4d9263a77826aa61b04c14ffc076433deac4188f1c955f1a6b39ae42e4",
       "download_url": "https://github.com/ctxyao/ds-compatible/releases/download/v0.1.0/ds-compatible-0.1.0.tar.gz"
     },
     {
       "name": "ds-compatible-0.1.0-release-bundle.tar.gz",
-      "bytes": 182469,
-      "digest": "sha256:89b37c6a54436bdc8dde7c17ff9ae03c4050344a3345783c27a8f661cea39232",
+      "bytes": 189856,
+      "digest": "sha256:13f01f1e9c71c47773cb63139c58ad357b42b05b6ff1db0f9af0701b2ecd5d56",
       "download_url": "https://github.com/ctxyao/ds-compatible/releases/download/v0.1.0/ds-compatible-0.1.0-release-bundle.tar.gz"
     },
     {
       "name": "package-checksums-0.1.0.json",
       "bytes": 810,
-      "digest": "sha256:8fc1bdca3bfb4b42c8d9b9098281dcda1d9d34e06a70cd3c2374e699dd79105a",
+      "digest": "sha256:49099b01b317c89c82be45fdeffb4fb4a28448ca0044e8fd5bc67fb9d4e1b515",
       "download_url": "https://github.com/ctxyao/ds-compatible/releases/download/v0.1.0/package-checksums-0.1.0.json"
     }
   ],

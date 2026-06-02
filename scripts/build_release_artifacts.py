@@ -71,6 +71,8 @@ def _build_wheel(version: str) -> Path:
     ):
         for path in sorted((ROOT / directory).rglob("*")):
             if path.is_file():
+                if path.name.startswith("github-publication-receipt"):
+                    continue
                 rel = path.relative_to(ROOT)
                 arcname = f"{MODULE}/data/{rel}"
                 files.append((arcname, path.read_bytes()))
@@ -186,6 +188,8 @@ def _iter_release_files(*, include_dist: bool) -> list[Path]:
             continue
         rel = path.relative_to(ROOT)
         if not include_dist and rel.parts and rel.parts[0] == "dist":
+            continue
+        if rel.parts == ("artifacts", "release", "github-publication-receipt-2026-06-01.json"):
             continue
         if any(part in ignored_parts for part in rel.parts):
             continue
