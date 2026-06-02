@@ -82,6 +82,7 @@ def _build_wheel(version: str) -> Path:
             f"Version: {version}",
             "Summary: Offline DeepSeek agent continuity conformance fixtures and receipts.",
             "Requires-Python: >=3.11",
+            "License: Apache-2.0",
             "",
         ]
     )

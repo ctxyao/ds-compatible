@@ -1,19 +1,19 @@
 {
   "artifacts": [
     {
-      "bytes": 58954,
+      "bytes": 60183,
       "path": "dist/ds_compatible-0.1.0-py3-none-any.whl",
-      "sha256": "3802c57cd145f09996651708f4eb5655924bdf2b77b430cee6e9153d10483336"
+      "sha256": "2cb311321f9e6b3a53d27f7400e977abebe9d6d706b5dbbabf202b86be4ea1ca"
     },
     {
-      "bytes": 64782,
+      "bytes": 68677,
       "path": "dist/ds-compatible-0.1.0.tar.gz",
-      "sha256": "d58f01ddc71a370de9c4de2672af8f1f295fec282f7ec6d6f356642678964c1f"
+      "sha256": "0b0e21f13d83be96c8598402662ef4687b9b1393bf38056aca6a930ef46567cb"
     },
     {
-      "bytes": 182469,
+      "bytes": 191812,
       "path": "dist/ds-compatible-0.1.0-release-bundle.tar.gz",
-      "sha256": "89b37c6a54436bdc8dde7c17ff9ae03c4050344a3345783c27a8f661cea39232"
+      "sha256": "f9c1c5af7174094846569dd7ac8883e3e128e1c5a2699060cff7cd20c983a3d2"
     }
   ],
   "claim_ceiling": [
@@ -21,7 +21,7 @@
     "not external repository publication",
     "not adoption evidence"
   ],
-  "generated_at": "2026-06-02T02:23:04.094001Z",
+  "generated_at": "2026-06-02T03:01:27.977951Z",
   "schema_id": "ds-compatible.package-checksums/v0",
   "version": "0.1.0"
 }

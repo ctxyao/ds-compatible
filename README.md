@@ -11,6 +11,8 @@ Public repository: https://github.com/ctxyao/ds-compatible
 
 Latest release: https://github.com/ctxyao/ds-compatible/releases/tag/v0.1.0
 
+License: Apache-2.0
+
 ## Week 1 Gate
 
 Validate synthetic traces and produce receipt JSON:

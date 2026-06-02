@@ -8,6 +8,7 @@
   "checksum_artifact": "artifacts/release/package-checksums-0.1.0.json",
   "github_publication_receipt": "artifacts/release/github-publication-receipt-2026-06-01.json",
   "package_entrypoint": "ds-agent-conformance",
+  "license": "Apache-2.0",
   "package_artifacts": [
     {
       "path": "dist/ds_compatible-0.1.0-py3-none-any.whl",
