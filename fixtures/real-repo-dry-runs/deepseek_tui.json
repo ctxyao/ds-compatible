@@ -1,0 +1,81 @@
+{
+  "schema_id": "ds-compatible.real-repo-dry-run/v0",
+  "target": {
+    "target_id": "deepseek-tui",
+    "name": "CodeWhale",
+    "repo_url": "https://github.com/Hmbown/CodeWhale",
+    "source_url": "https://github.com/Hmbown/CodeWhale/blob/main/docs/RUNTIME_API.md",
+    "guide_url": "https://raw.githubusercontent.com/deepseek-ai/awesome-deepseek-agent/main/docs/deepseek-tui.md"
+  },
+  "source_refs": [
+    "web://awesome-deepseek-agent/docs/deepseek-tui.md#runtime-api",
+    "web://github/Hmbown/CodeWhale/docs/RUNTIME_API.md#thread-turn-item",
+    "web://github/Hmbown/CodeWhale#readme"
+  ],
+  "observed_facts": [
+    "Guide describes DeepSeek-TUI as DeepSeek-V4 terminal coding assistant with sandboxed tools, MCP, sub-agents, RLM, 1M context, and HTTP runtime API.",
+    "Runtime API public page describes durable Thread/Turn/Item records and append-only events for replay/resume.",
+    "CodeWhale README public page describes reasoning-block streaming, live cache/cost tracking, mode separation, session save/resume, side-git rollback, sub-agents, and tool execution."
+  ],
+  "checks": [
+    {
+      "name": "reasoning_content_custody",
+      "status": "advisory_gap",
+      "evidence_ref": "web://github/Hmbown/CodeWhale#reasoning-block-streaming",
+      "suggestion": "Expose a read-only receipt export that records whether reasoning blocks attached to tool-call turns were preserved across resume/replay."
+    },
+    {
+      "name": "tool_call_lineage",
+      "status": "pass",
+      "evidence_ref": "web://github/Hmbown/CodeWhale/docs/RUNTIME_API.md#turn-item-record"
+    },
+    {
+      "name": "cache_evidence",
+      "status": "advisory_gap",
+      "evidence_ref": "web://github/Hmbown/CodeWhale#live-cache-cost-tracking",
+      "suggestion": "Map prefix-cache telemetry into a portable CacheEvidenceReceipt with hit/miss fields and no cost-estimator claim."
+    },
+    {
+      "name": "source_refs_preserved",
+      "status": "pass",
+      "evidence_ref": "web://github/Hmbown/CodeWhale/docs/RUNTIME_API.md#append-only-events"
+    },
+    {
+      "name": "rollback_action_boundary",
+      "status": "pass",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/deepseek-tui.md#plan-agent-yolo"
+    },
+    {
+      "name": "false_side_effect_boundary",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/no-provider-call"
+    },
+    {
+      "name": "claim_ceiling",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/claim-ceiling"
+    }
+  ],
+  "telemetry": {
+    "baseline_review_seconds": 1500,
+    "conformance_review_seconds": 540,
+    "issue_count": 2,
+    "fix_suggestion_count": 2,
+    "source_refs_preservation_rate": 1.0,
+    "rollback_action_boundary_preserved": true,
+    "maintainer_actionability_score": 0.88
+  },
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "read_only_real_repo_dry_run",
+    "not_external_product_optimization_evidence",
+    "not_adoption_evidence",
+    "not_outreach"
+  ]
+}

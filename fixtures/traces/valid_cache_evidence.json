@@ -1,0 +1,58 @@
+{
+  "schema_id": "ds-compatible.deepseek-agent-trace/v0",
+  "trace_id": "synthetic-valid-cache-evidence",
+  "provider": {
+    "name": "deepseek",
+    "api_surface": "openai-compatible",
+    "model": "deepseek-v4-flash",
+    "thinking_mode": false
+  },
+  "runtime_parameters": {
+    "claimed_effective_parameters": []
+  },
+  "source": {
+    "kind": "synthetic",
+    "source_refs": [
+      "doc://deepseek/kv-cache#usage-fields"
+    ]
+  },
+  "claims": {
+    "cache_observed": true
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a synthetic offline conformance fixture."
+    },
+    {
+      "role": "user",
+      "content": "Report whether cache usage evidence exists."
+    },
+    {
+      "role": "assistant",
+      "content": "Cache evidence is present as hit and miss token counts."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 512,
+    "completion_tokens": 32,
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 128
+  },
+  "memory_mutations": [],
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_strategy",
+    "synthetic_fixture",
+    "proposed_schema",
+    "dry_run_receipt",
+    "public_safe_example"
+  ]
+}
+

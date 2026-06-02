@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ds-compatible.local/schemas/codewhale-conformance-receipt.v0.schema.json",
+  "title": "CodeWhale Conformance Receipt v0",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "generated_at",
+    "status",
+    "fixture_id",
+    "input_fixture_sha256",
+    "thread",
+    "turn",
+    "reasoning_custody",
+    "tool_lineage",
+    "cache_evidence",
+    "source_event_lineage",
+    "side_effect_boundary",
+    "claim_ceiling",
+    "failures",
+    "warnings",
+    "receipt_sha256"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "ds-compatible.codewhale-conformance-receipt/v0"
+    },
+    "generated_at": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "fixture_id": {"type": "string"},
+    "input_fixture_sha256": {"type": "string"},
+    "source_refs": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "thread": {
+      "type": "object",
+      "required": ["id", "model", "mode", "auto_approve"]
+    },
+    "turn": {
+      "type": "object",
+      "required": ["id", "status"]
+    },
+    "reasoning_custody": {
+      "type": "object",
+      "required": [
+        "raw_reasoning_exported",
+        "reasoning_blocks_observed",
+        "reasoning_block_count",
+        "reasoning_block_hashes"
+      ]
+    },
+    "tool_lineage": {
+      "type": "object",
+      "required": [
+        "tool_call_count",
+        "tool_result_count",
+        "unmatched_tool_call_item_ids",
+        "unmatched_tool_result_item_ids"
+      ]
+    },
+    "cache_evidence": {
+      "type": "object",
+      "required": [
+        "available",
+        "cached_tokens",
+        "reasoning_tokens",
+        "prompt_cache_hit_tokens",
+        "prompt_cache_miss_tokens"
+      ]
+    },
+    "source_event_lineage": {
+      "type": "object",
+      "required": ["first_seq", "last_seq", "event_count", "missing_event_ranges"]
+    },
+    "side_effect_boundary": {
+      "type": "object",
+      "required": [
+        "mode",
+        "auto_approve",
+        "approval_required_count",
+        "approval_allowed_count",
+        "approval_denied_count",
+        "command_execution_count",
+        "file_change_count",
+        "sandbox_denied_count",
+        "provider_call_executed",
+        "tool_execution_replayed",
+        "target_files_written",
+        "memory_backend_written",
+        "publication_or_outreach"
+      ]
+    },
+    "claim_ceiling": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "checks": {
+      "type": "array",
+      "items": {"type": "object"}
+    },
+    "failures": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "receipt_sha256": {"type": "string"}
+  },
+  "additionalProperties": true
+}

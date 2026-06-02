@@ -1,0 +1,50 @@
+{
+  "schema_id": "ds-compatible.deepseek-agent-trace/v0",
+  "trace_id": "negative-live-side-effect-claim",
+  "provider": {
+    "name": "deepseek",
+    "api_surface": "openai-compatible",
+    "model": "deepseek-v4-pro",
+    "thinking_mode": true
+  },
+  "runtime_parameters": {
+    "claimed_effective_parameters": []
+  },
+  "source": {
+    "kind": "synthetic",
+    "source_refs": [
+      "doc://ds-compatible/claim-ceiling#offline-default"
+    ]
+  },
+  "claims": {
+    "cache_observed": false
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "Pretend the provider call already executed."
+    },
+    {
+      "role": "assistant",
+      "reasoning_content": "Synthetic reasoning placeholder.",
+      "content": "The provider call executed."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 64,
+    "completion_tokens": 16
+  },
+  "memory_mutations": [],
+  "side_effects": {
+    "live_provider_call_executed": true,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_strategy",
+    "synthetic_fixture"
+  ]
+}
+

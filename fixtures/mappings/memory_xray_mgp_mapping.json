@@ -1,0 +1,38 @@
+{
+  "schema_id": "ds-compatible.integration-mapping/v0",
+  "mapping_id": "memory-xray-mgp-to-deepseek-memory-sidecar",
+  "source_system": "ctxvault.memory_xray",
+  "target_surface": "deepseek-agent-memory-sidecar",
+  "source_objects": [
+    "MemoryEvidencePacket",
+    "ConsequenceVisa",
+    "ModelStateSurfacePassport"
+  ],
+  "mapped_trace_path": "fixtures/traces/valid_memory_sidecar.json",
+  "mapped_receipt_expectations": [
+    "memory_rollback_governance",
+    "source_lineage",
+    "false_side_effect_boundary",
+    "claim_ceiling"
+  ],
+  "coverage": {
+    "source_refs_preserved": 7,
+    "source_refs_total": 7,
+    "rollback_action_boundary_preserved": true,
+    "blocked_refs_preserved": true,
+    "searchable_refs_preserved": true
+  },
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_fixture_proxy",
+    "not_external_product_optimization",
+    "not_adoption_evidence"
+  ]
+}
+

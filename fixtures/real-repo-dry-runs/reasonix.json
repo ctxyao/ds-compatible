@@ -1,0 +1,83 @@
+{
+  "schema_id": "ds-compatible.real-repo-dry-run/v0",
+  "target": {
+    "target_id": "reasonix",
+    "name": "Reasonix",
+    "repo_url": "https://github.com/esengine/deepseek-reasonix",
+    "source_url": "https://github.com/esengine/deepseek-reasonix",
+    "guide_url": "https://raw.githubusercontent.com/deepseek-ai/awesome-deepseek-agent/main/docs/reasonix.md"
+  },
+  "source_refs": [
+    "web://awesome-deepseek-agent/docs/reasonix.md#cache-first-loop",
+    "web://github/esengine/deepseek-reasonix#readme",
+    "web://esengine.github.io/DeepSeek-Reasonix"
+  ],
+  "observed_facts": [
+    "Guide describes Reasonix as DeepSeek-native terminal coding agent with cache-first loop, flash-first cost control, and automatic tool-call repair.",
+    "Public repository summary describes prefix-cache stability as a core design goal.",
+    "Guide says Reasonix defaults to DeepSeek-V4-Flash with slash commands to arm Pro or max preset."
+  ],
+  "checks": [
+    {
+      "name": "reasoning_content_custody",
+      "status": "advisory_gap",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/reasonix.md#tool-call-repair",
+      "suggestion": "Add a dry-run receipt that proves tool-call repair does not drop reasoning-content custody when running in thinking mode."
+    },
+    {
+      "name": "tool_call_lineage",
+      "status": "advisory_gap",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/reasonix.md#automatic-tool-call-repair",
+      "suggestion": "Export repaired tool-call lineage as original_call_id, repaired_call_id, tool_result_id, and repair_reason fields."
+    },
+    {
+      "name": "cache_evidence",
+      "status": "advisory_gap",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/reasonix.md#cache-first-loop",
+      "suggestion": "Publish a portable cache evidence summary with hit/miss token fields when available and explicit unavailable state otherwise."
+    },
+    {
+      "name": "source_refs_preserved",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/source-refs"
+    },
+    {
+      "name": "rollback_action_boundary",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/read-only-dry-run"
+    },
+    {
+      "name": "false_side_effect_boundary",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/no-provider-call"
+    },
+    {
+      "name": "claim_ceiling",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/claim-ceiling"
+    }
+  ],
+  "telemetry": {
+    "baseline_review_seconds": 1260,
+    "conformance_review_seconds": 480,
+    "issue_count": 3,
+    "fix_suggestion_count": 3,
+    "source_refs_preservation_rate": 1.0,
+    "rollback_action_boundary_preserved": true,
+    "maintainer_actionability_score": 0.84
+  },
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "read_only_real_repo_dry_run",
+    "not_external_product_optimization_evidence",
+    "not_adoption_evidence",
+    "not_outreach"
+  ]
+}
+

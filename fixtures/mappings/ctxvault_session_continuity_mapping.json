@@ -1,0 +1,39 @@
+{
+  "schema_id": "ds-compatible.integration-mapping/v0",
+  "mapping_id": "ctxvault-session-continuity-to-deepseek-agent-trace",
+  "source_system": "ctxvault.session_continuity",
+  "target_surface": "deepseek-agent-continuity-receipt",
+  "source_objects": [
+    "SessionContinuityHandoffBundle",
+    "SessionContinuityHandoffConsumerPacket",
+    "SessionContinuityNewSessionLaunchPlan",
+    "SessionContinuitySessionSplitPlan"
+  ],
+  "mapped_trace_path": "fixtures/traces/valid_tool_reasoning_custody.json",
+  "mapped_receipt_expectations": [
+    "reasoning_content_custody",
+    "tool_call_lineage",
+    "false_side_effect_boundary",
+    "claim_ceiling"
+  ],
+  "coverage": {
+    "source_refs_preserved": 9,
+    "source_refs_total": 9,
+    "rollback_action_boundary_preserved": true,
+    "blocked_refs_preserved": true,
+    "searchable_refs_preserved": true
+  },
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_fixture_proxy",
+    "not_external_product_optimization",
+    "not_adoption_evidence"
+  ]
+}
+

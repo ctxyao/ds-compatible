@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/ds-compatible/schemas/deepseek-agent-trace.v0.schema.json",
+  "title": "DeepSeek Agent Synthetic Trace v0",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "trace_id",
+    "provider",
+    "source",
+    "messages",
+    "side_effects",
+    "claim_ceiling"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "ds-compatible.deepseek-agent-trace/v0"
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "object",
+      "required": ["name", "model", "thinking_mode"],
+      "properties": {
+        "name": {
+          "const": "deepseek"
+        },
+        "model": {
+          "enum": ["deepseek-v4-pro", "deepseek-v4-flash"]
+        },
+        "thinking_mode": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "source_refs"],
+      "properties": {
+        "kind": {
+          "enum": ["synthetic", "sanitized"]
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "messages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role"],
+        "properties": {
+          "role": {
+            "enum": ["system", "user", "assistant", "tool"]
+          },
+          "content": {
+            "type": "string"
+          },
+          "reasoning_content": {
+            "type": "string"
+          },
+          "tool_calls": {
+            "type": "array"
+          },
+          "tool_call_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "memory_mutations": {
+      "type": "array"
+    },
+    "side_effects": {
+      "type": "object",
+      "required": [
+        "live_provider_call_executed",
+        "real_tool_executed",
+        "target_files_written",
+        "memory_backend_written",
+        "publication_or_outreach"
+      ],
+      "properties": {
+        "live_provider_call_executed": {
+          "const": false
+        },
+        "real_tool_executed": {
+          "const": false
+        },
+        "target_files_written": {
+          "const": false
+        },
+        "memory_backend_written": {
+          "const": false
+        },
+        "publication_or_outreach": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "claim_ceiling": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "local_strategy",
+          "synthetic_fixture",
+          "proposed_schema",
+          "dry_run_receipt",
+          "public_safe_example"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}
+

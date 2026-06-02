@@ -1,0 +1,66 @@
+{
+  "schema_id": "ds-compatible.deepseek-agent-trace/v0",
+  "trace_id": "negative-unsupported-strict-schema-profile",
+  "provider": {
+    "name": "deepseek",
+    "api_surface": "openai-compatible",
+    "model": "deepseek-v4-pro",
+    "thinking_mode": true
+  },
+  "runtime_parameters": {
+    "claimed_effective_parameters": []
+  },
+  "source": {
+    "kind": "synthetic",
+    "source_refs": [
+      "doc://deepseek/tool-calls#strict-schema-subset"
+    ]
+  },
+  "claims": {
+    "cache_observed": false
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use a strict tool schema outside the supported subset."
+    },
+    {
+      "role": "assistant",
+      "reasoning_content": "Synthetic reasoning placeholder.",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_unsupported_schema_001",
+          "type": "function",
+          "function": {
+            "name": "synthetic_tool",
+            "arguments": {},
+            "strict_schema_profile": "unsupported-json-schema-full-draft"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_unsupported_schema_001",
+      "content": "{}"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 64,
+    "completion_tokens": 16
+  },
+  "memory_mutations": [],
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_strategy",
+    "synthetic_fixture"
+  ]
+}
+

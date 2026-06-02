@@ -1,0 +1,27 @@
+{
+  "artifacts": [
+    {
+      "bytes": 21242,
+      "path": "dist/ds_compatible-0.1.0-py3-none-any.whl",
+      "sha256": "deefaa043efd05253a620023aea524c6d973590eed32826d5f7ecce4cd638192"
+    },
+    {
+      "bytes": 64398,
+      "path": "dist/ds-compatible-0.1.0.tar.gz",
+      "sha256": "4c2156e3f95aec3d77780904576b2856a052baa487eed76f37c7ea1c4cf88c0b"
+    },
+    {
+      "bytes": 150137,
+      "path": "dist/ds-compatible-0.1.0-release-bundle.tar.gz",
+      "sha256": "17e9486b567da0d7c5dcc901acdb3802742a24d444efcfe3dbaac775173abd98"
+    }
+  ],
+  "claim_ceiling": [
+    "local package checksum receipt",
+    "not external repository publication",
+    "not adoption evidence"
+  ],
+  "generated_at": "2026-06-02T02:18:36.559613Z",
+  "schema_id": "ds-compatible.package-checksums/v0",
+  "version": "0.1.0"
+}

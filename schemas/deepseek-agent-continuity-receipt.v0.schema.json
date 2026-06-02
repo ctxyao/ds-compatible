@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/ds-compatible/schemas/deepseek-agent-continuity-receipt.v0.schema.json",
+  "title": "DeepSeek Agent Continuity Receipt v0",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "generated_at",
+    "status",
+    "trace_id",
+    "input_trace_sha256",
+    "claim_ceiling",
+    "side_effect_boundary",
+    "checks",
+    "failures",
+    "warnings",
+    "rollback"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "ds-compatible.deepseek-agent-continuity-receipt/v0"
+    },
+    "status": {
+      "enum": ["pass", "fail"]
+    },
+    "trace_id": {
+      "type": ["string", "null"]
+    },
+    "input_trace_sha256": {
+      "type": ["string", "null"]
+    },
+    "claim_ceiling": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "local_strategy",
+          "synthetic_fixture",
+          "proposed_schema",
+          "dry_run_receipt",
+          "public_safe_example"
+        ]
+      }
+    },
+    "side_effect_boundary": {
+      "type": "object",
+      "additionalProperties": {
+        "const": false
+      }
+    },
+    "checks": {
+      "type": "array"
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "required": ["mode", "instructions"]
+    }
+  },
+  "additionalProperties": true
+}
+

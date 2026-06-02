@@ -1,0 +1,165 @@
+{
+  "schema_id": "ds-compatible.strategy-uncertainty-register/v0",
+  "confidence_scope": "engineering_governance_only",
+  "not_confident_about": [
+    "maintainer acceptance",
+    "external adoption",
+    "DeepSeek endorsement",
+    "legal or immigration interpretation",
+    "actual downstream product optimization before real implementation telemetry"
+  ],
+  "target_confidence_statement": "100% confidence means every known material uncertainty is converted into a testable, auditable, rollbackable constraint; it does not mean external success is guaranteed.",
+  "uncertainties": [
+    {
+      "id": "U01-source-drift",
+      "category": "external_fact",
+      "risk": "DeepSeek-TUI / CodeWhale docs, endpoints, CLI names, or runtime model may change before outreach.",
+      "constraint": "Run same-day source recheck before any external issue or PR. Block outreach if source refs or naming diverge from local draft.",
+      "test": "check_deepseek_tui_plan plus fresh source-recheck receipt must pass.",
+      "audit_artifact": "future artifacts/source-recheck/deepseek-tui-YYYYMMDD.json",
+      "rollback": "Supersede local draft and readiness packet; do not publish stale wording.",
+      "gate_status": "blocked_until_source_recheck"
+    },
+    {
+      "id": "U02-name-drift",
+      "category": "external_fact",
+      "risk": "Project uses DeepSeek-TUI/deepseek and CodeWhale/codewhale naming in different public surfaces.",
+      "constraint": "External copy must use current target repo naming and mention alias uncertainty only if source-backed.",
+      "test": "strategy confidence gate checks naming-drift constraint exists; source recheck must record current command names.",
+      "audit_artifact": "artifacts/deepseek-tui/implementation-plan.json",
+      "rollback": "Rename or retract drafts that use outdated names.",
+      "gate_status": "constrained"
+    },
+    {
+      "id": "U03-reasoning-persistence",
+      "category": "implementation_feasibility",
+      "risk": "Reasoning blocks may be streamed but not persisted in a way that permits custody hashing.",
+      "constraint": "Receipt must report unavailable/observed=false instead of fabricating custody; raw reasoning omitted by default.",
+      "test": "unit fixture for missing reasoning persistence must produce unavailable state, not pass as preserved.",
+      "audit_artifact": "future protocol receipt fixture",
+      "rollback": "Downgrade reasoning custody feature to optional advisory field.",
+      "gate_status": "constrained"
+    },
+    {
+      "id": "U04-hash-privacy",
+      "category": "privacy_security",
+      "risk": "Hashes of raw reasoning can still leak via dictionary attacks if reasoning snippets are low entropy.",
+      "constraint": "Use keyed or salted hashes for non-synthetic reasoning, and document that hashes are not public proof unless salt policy is reviewed.",
+      "test": "receipt builder test rejects unsalted raw reasoning hashes for non-synthetic traces.",
+      "audit_artifact": "future receipt redaction policy test",
+      "rollback": "Remove reasoning hashes and keep only counts/item refs if privacy risk remains.",
+      "gate_status": "requires_future_test_before_code_pr"
+    },
+    {
+      "id": "U05-cache-granularity",
+      "category": "implementation_feasibility",
+      "risk": "Runtime usage may expose aggregate cached/reasoning tokens but not DeepSeek provider-specific hit/miss fields per turn.",
+      "constraint": "CacheEvidenceReceipt fields are nullable; unavailable cache evidence is explicit and never treated as a failure unless the feature claims observed cache data.",
+      "test": "cache-unavailable fixture validates with available=false and hit/miss=null.",
+      "audit_artifact": "future protocol receipt fixture",
+      "rollback": "Keep cache evidence advisory only.",
+      "gate_status": "constrained"
+    },
+    {
+      "id": "U06-active-turn-race",
+      "category": "implementation_correctness",
+      "risk": "Exporting receipt while a turn is queued/in_progress can create inconsistent event/item lineage.",
+      "constraint": "Default endpoint returns 409 for in-progress turns; optional partial export must mark partial=true and cannot pass final validation.",
+      "test": "integration test for queued/in_progress/interrupted/completed turn states.",
+      "audit_artifact": "future runtime API integration test",
+      "rollback": "Disable partial export and require completed turns only.",
+      "gate_status": "constrained"
+    },
+    {
+      "id": "U07-event-gap",
+      "category": "implementation_correctness",
+      "risk": "Event stream replay may have missing ranges or schema drift, causing false lineage confidence.",
+      "constraint": "Receipt includes first_seq, last_seq, event_count, missing_event_ranges; missing ranges fail validation.",
+      "test": "fixture with missing seq range fails validation.",
+      "audit_artifact": "future protocol snapshot test",
+      "rollback": "Fall back to item-level receipt only and mark event lineage unavailable.",
+      "gate_status": "constrained"
+    },
+    {
+      "id": "U08-side-effect-undercount",
+      "category": "safety_governance",
+      "risk": "Receipt may undercount file changes, shell commands, approvals, sandbox denials, or auto-approve/YOLO state.",
+      "constraint": "Receipt must count side-effect item kinds and approval events; missing side-effect data blocks safe/none wording.",
+      "test": "fixtures for Plan, Agent denied approval, Agent allowed approval, YOLO/auto_approve.",
+      "audit_artifact": "future side-effect boundary test matrix",
+      "rollback": "Remove side-effect boundary claim from receipt until complete.",
+      "gate_status": "constrained"
+    },
+    {
+      "id": "U09-endpoint-attack-surface",
+      "category": "privacy_security",
+      "risk": "New HTTP receipt endpoint could expose metadata to unauthenticated local/LAN clients.",
+      "constraint": "Endpoint uses existing /v1 auth and localhost boundary; no mobile/public bypass; no secrets or raw message bodies.",
+      "test": "HTTP route auth test for missing/invalid token and leak scan on response.",
+      "audit_artifact": "future runtime API auth test",
+      "rollback": "Ship CLI-only receipt export first.",
+      "gate_status": "constrained"
+    },
+    {
+      "id": "U10-path-leakage",
+      "category": "privacy_security",
+      "risk": "Receipt can leak absolute private paths or workspace names.",
+      "constraint": "Use repo-relative paths or hashes; leak scan rejects /Users/... and key-like patterns.",
+      "test": "existing leak_scan plus future receipt fixture with absolute path must fail.",
+      "audit_artifact": "tests/test_validator.py and future CodeWhale receipt test",
+      "rollback": "Hash all path fields by default.",
+      "gate_status": "partially_covered"
+    },
+    {
+      "id": "U11-proxy-metric-overclaim",
+      "category": "evidence_claim",
+      "risk": "Local review-time proxy metrics can be mistaken for real product optimization.",
+      "constraint": "All benchmark/readiness artifacts must state not external product optimization evidence; launch gate keeps product_optimization_claim_allowed=false.",
+      "test": "check_launch_readiness and rg claim-boundary scan.",
+      "audit_artifact": "artifacts/ecosystem-packet/readiness-packet.json",
+      "rollback": "Retract or rewrite any copy that treats proxy metrics as product evidence.",
+      "gate_status": "covered"
+    },
+    {
+      "id": "U12-maintainer-fit",
+      "category": "external_adoption",
+      "risk": "Maintainers may reject receipt export as outside project scope or too heavyweight.",
+      "constraint": "Start docs-first, not code-first; ask whether the concept fits before proposing implementation.",
+      "test": "external outreach requires owner approval and source recheck; no PR before maintainer-fit signal unless explicitly approved.",
+      "audit_artifact": "future outreach approval receipt",
+      "rollback": "Keep as local adapter note; do not claim adoption.",
+      "gate_status": "blocked_until_owner_approval"
+    },
+    {
+      "id": "U13-versioning-backcompat",
+      "category": "implementation_correctness",
+      "risk": "Receipt schema changes can silently break consumers or imply stronger guarantees.",
+      "constraint": "Schema id is versioned; semantic changes require new version; validator rejects unknown future versions unless explicit compatibility exists.",
+      "test": "future-version fixture fails validation.",
+      "audit_artifact": "future protocol snapshot and validator tests",
+      "rollback": "Supersede schema rather than mutating v0 meanings.",
+      "gate_status": "constrained"
+    },
+    {
+      "id": "U14-raw-reasoning-policy",
+      "category": "privacy_security",
+      "risk": "Future contributors may add a flag to export raw reasoning for debugging.",
+      "constraint": "No raw reasoning export in v0. Any future unsafe flag requires explicit scary name, off by default, local-only docs, and separate tests.",
+      "test": "receipt examples and docs must contain raw_reasoning_exported=false.",
+      "audit_artifact": "docs/deepseek-tui-receipt-export-implementation-plan.md",
+      "rollback": "Remove unsafe flag or keep it behind private debug builds.",
+      "gate_status": "covered_for_plan"
+    },
+    {
+      "id": "U15-legal-major-significance-overreach",
+      "category": "evidence_claim",
+      "risk": "Engineering artifacts may be reused as legal/immigration major-significance evidence before external adoption exists.",
+      "constraint": "Local artifacts can support readiness only; major-significance claim requires independent downstream adoption and counsel-reviewed wording.",
+      "test": "strategy confidence gate blocks major-significance readiness without adoption-evidence artifact.",
+      "audit_artifact": "future adoption evidence receipt only after external maintainer action",
+      "rollback": "Downgrade legal-facing language to technical readiness.",
+      "gate_status": "covered"
+    }
+  ]
+}
+

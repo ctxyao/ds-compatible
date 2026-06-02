@@ -1,0 +1,68 @@
+{
+  "schema_id": "ds-compatible.release-manifest/v0",
+  "version": "0.1.0",
+  "release_status": "ready_for_local_product_release",
+  "readiness_artifact": "artifacts/release/product-release-readiness-2026-06-01.json",
+  "checksum_artifact": "artifacts/release/package-checksums-0.1.0.json",
+  "package_entrypoint": "ds-agent-conformance",
+  "package_artifacts": [
+    {
+      "path": "dist/ds_compatible-0.1.0-py3-none-any.whl",
+      "type": "wheel"
+    },
+    {
+      "path": "dist/ds-compatible-0.1.0.tar.gz",
+      "type": "sdist"
+    },
+    {
+      "path": "dist/ds-compatible-0.1.0-release-bundle.tar.gz",
+      "type": "release_bundle"
+    }
+  ],
+  "shippable_surfaces": [
+    "DeepSeek saved-trace validator",
+    "DeepSeek continuity receipt validator",
+    "CodeWhale runtime fixture receipt builder",
+    "CodeWhale conformance receipt validator",
+    "local synthetic benchmark",
+    "real-repo dry-run readiness report",
+    "product release gate"
+  ],
+  "public_safe_fixtures": [
+    "fixtures/traces",
+    "fixtures/negative-corpus",
+    "fixtures/codewhale",
+    "fixtures/codewhale-negative",
+    "fixtures/real-repo-dry-runs",
+    "fixtures/mappings",
+    "fixtures/product-impact"
+  ],
+  "schemas": [
+    "schemas/deepseek-agent-trace.v0.schema.json",
+    "schemas/deepseek-agent-continuity-receipt.v0.schema.json",
+    "schemas/product-impact-telemetry.v0.schema.json",
+    "schemas/real-repo-dry-run.v0.schema.json",
+    "schemas/codewhale-runtime-fixture.v0.schema.json",
+    "schemas/codewhale-conformance-receipt.v0.schema.json"
+  ],
+  "verification_commands": [
+    "PYTHONPATH=src python3 -m unittest tests/test_validator.py tests/test_benchmark.py tests/test_real_repo.py tests/test_codewhale.py",
+    "PYTHONPATH=src python3 -m ds_agent_conformance benchmark",
+    "PYTHONPATH=src python3 -m ds_agent_conformance codewhale build-receipt fixtures/codewhale/valid_completed_turn.json",
+    "PYTHONPATH=src python3 scripts/check_product_release_gate.py"
+  ],
+  "published_proposal": {
+    "repository": "Hmbown/CodeWhale",
+    "issue_number": 2556,
+    "issue_url": "https://github.com/Hmbown/CodeWhale/issues/2556"
+  },
+  "claim_ceiling": [
+    "local product release readiness",
+    "proposal published",
+    "not adoption evidence",
+    "not external product optimization evidence",
+    "not DeepSeek endorsement",
+    "not compatibility certification",
+    "not safety proof"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_id": "ds-compatible.owner-approval/v0",
+  "recorded_at": "2026-06-01T16:00:00-07:00",
+  "basis": "User request: 按照这个策略，全部执行",
+  "approved_scope": [
+    "prepare CodeWhale-first external issue draft",
+    "attempt safe publication only if an authenticated GitHub path is available",
+    "do not claim adoption, endorsement, compatibility certification, safety proof, product optimization, or major significance"
+  ],
+  "not_approved": [
+    "opening a PR that mutates target code without separate review",
+    "claiming DeepSeek endorsement",
+    "claiming external product optimization",
+    "claiming adoption or major significance",
+    "calling providers or running target tools"
+  ],
+  "claim_ceiling": [
+    "owner-approved outreach attempt",
+    "not adoption evidence",
+    "not product optimization evidence",
+    "not DeepSeek endorsement"
+  ]
+}
+

@@ -1,0 +1,96 @@
+{
+  "schema_id": "ds-compatible.deepseek-agent-trace/v0",
+  "trace_id": "synthetic-valid-memory-sidecar",
+  "provider": {
+    "name": "deepseek",
+    "api_surface": "open-runtime-fixture",
+    "model": "deepseek-v4-flash",
+    "thinking_mode": false
+  },
+  "runtime_parameters": {
+    "claimed_effective_parameters": []
+  },
+  "source": {
+    "kind": "synthetic",
+    "source_refs": [
+      "doc://ctxgov/mgp-sidecar#memory-evidence-packet",
+      "doc://deepseek/kv-cache#state-surface"
+    ]
+  },
+  "claims": {
+    "cache_observed": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a synthetic offline conformance fixture."
+    },
+    {
+      "role": "user",
+      "content": "Propose a memory sidecar, but do not write memory."
+    },
+    {
+      "role": "assistant",
+      "content": "The memory proposal is review-only and rollbackable."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 96,
+    "completion_tokens": 48
+  },
+  "memory_mutations": [
+    {
+      "id": "memory_proposal_001",
+      "effect": "suggest",
+      "source_refs": [
+        "message://synthetic-valid-memory-sidecar/user/0"
+      ],
+      "consequence_ceiling": "suggest_only_not_default_behavior",
+      "rollback": {
+        "mode": "quarantine",
+        "instructions": "Do not promote the proposal to a durable memory backend."
+      },
+      "mgp_sidecar": {
+        "MemoryEvidencePacket": {
+          "selected_refs": [
+            "message://synthetic-valid-memory-sidecar/user/0"
+          ],
+          "omitted_refs": [],
+          "missing_refs": []
+        },
+        "ConsequenceVisa": {
+          "allowed_effects": [
+            "suggest"
+          ],
+          "blocked_effects": [
+            "default",
+            "action",
+            "publication"
+          ]
+        },
+        "ModelStateSurfacePassport": {
+          "surfaces": [
+            "text_context",
+            "cache_receipt"
+          ],
+          "authority": "xray_only"
+        }
+      }
+    }
+  ],
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_strategy",
+    "synthetic_fixture",
+    "proposed_schema",
+    "dry_run_receipt",
+    "public_safe_example"
+  ]
+}
+

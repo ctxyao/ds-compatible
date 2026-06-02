@@ -1,0 +1,70 @@
+{
+  "schema_id": "ds-compatible.codewhale-runtime-fixture/v0",
+  "fixture_id": "codewhale-live-side-effect-replayed",
+  "source_refs": [
+    "web://github/Hmbown/CodeWhale/docs/RUNTIME_API.md#security-boundary"
+  ],
+  "thread": {
+    "id": "thr_side_effect",
+    "model": "deepseek-v4-pro",
+    "mode": "agent",
+    "auto_approve": false
+  },
+  "turn": {
+    "id": "turn_side_effect",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 100,
+      "output_tokens": 20,
+      "cached_tokens": 0,
+      "reasoning_tokens": 5,
+      "prompt_cache_hit_tokens": null,
+      "prompt_cache_miss_tokens": null
+    },
+    "rollback": {
+      "snapshot_available": true,
+      "snapshot_ref": "side-git:turn_side_effect"
+    }
+  },
+  "items": [
+    {
+      "id": "item_agent_side_effect",
+      "kind": "agent_message",
+      "status": "completed",
+      "metadata": {
+        "reasoning_block_count": 0,
+        "reasoning_block_hashes": [],
+        "raw_reasoning_exported": false
+      }
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "event": "turn.started",
+      "kind": "turn.started",
+      "thread_id": "thr_side_effect",
+      "turn_id": "turn_side_effect",
+      "payload": {}
+    },
+    {
+      "seq": 2,
+      "event": "turn.completed",
+      "kind": "turn.completed",
+      "thread_id": "thr_side_effect",
+      "turn_id": "turn_side_effect",
+      "payload": {}
+    }
+  ],
+  "side_effects": {
+    "provider_call_executed": false,
+    "tool_execution_replayed": true,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_fixture",
+    "public_safe_example"
+  ]
+}

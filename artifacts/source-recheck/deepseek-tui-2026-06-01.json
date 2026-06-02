@@ -1,0 +1,54 @@
+{
+  "schema_id": "ds-compatible.source-recheck/v0",
+  "checked_at": "2026-06-01T16:00:00-07:00",
+  "target_id": "deepseek-tui",
+  "canonical_repository": "Hmbown/CodeWhale",
+  "legacy_repository_reference": "Hmbown/DeepSeek-TUI",
+  "status": "pass_with_canonical_repo_update",
+  "claim_ceiling": [
+    "source freshness receipt",
+    "not adoption evidence",
+    "not product optimization evidence",
+    "not DeepSeek endorsement"
+  ],
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/deepseek-ai/awesome-deepseek-agent/main/docs/deepseek-tui.md",
+      "observed": [
+        "DeepSeek ecosystem guide uses DeepSeek-TUI and deepseek naming.",
+        "Guide describes DeepSeek V4 Pro/Flash, 1M context, sandboxed tools, MCP, sub-agents, RLM, hooks, and HTTP runtime API."
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Hmbown/CodeWhale/main/README.md",
+      "observed": [
+        "Canonical target repository is CodeWhale-first and uses codewhale/codewhale-tui commands.",
+        "README describes streaming reasoning blocks, approval gates, auto model/thinking mode, Plan/Agent/YOLO modes, session save/resume/fork, side-git workspace rollback, HTTP/SSE runtime API, sub-agents, RLM, and live cost/cache tracking."
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Hmbown/CodeWhale/main/docs/RUNTIME_API.md",
+      "observed": [
+        "Runtime API document is CodeWhale-first and describes local runtime APIs through codewhale serve --http, codewhale serve --acp, and codewhale doctor --json.",
+        "Runtime data model includes ThreadRecord, TurnRecord, TurnItemRecord, append-only events, approvals, usage, security boundary, and contract tests under crates/protocol/tests."
+      ]
+    }
+  ],
+  "naming_decision": {
+    "external_copy_should_use": "CodeWhale",
+    "external_repository_should_use": "Hmbown/CodeWhale",
+    "secondary_reference": "formerly / also listed as DeepSeek-TUI in the DeepSeek ecosystem guide and legacy install paths",
+    "cli_should_use": "codewhale",
+    "avoid": [
+      "Treating deepseek command naming as current target repo primary surface",
+      "Publishing to the legacy DeepSeek-TUI repository name when the canonical public repository is Hmbown/CodeWhale",
+      "Ignoring CodeWhale rename/branding"
+    ]
+  },
+  "gate": {
+    "source_recheck_required_same_day": true,
+    "same_day_recheck_satisfied": true,
+    "external_outreach_must_be_codewhale_first": true,
+    "external_outreach_must_target_canonical_repo": true
+  }
+}

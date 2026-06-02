@@ -1,0 +1,72 @@
+{
+  "schema_id": "ds-compatible.codewhale-runtime-fixture/v0",
+  "fixture_id": "codewhale-unmatched-tool-call",
+  "source_refs": [
+    "web://github/Hmbown/CodeWhale/docs/RUNTIME_API.md#runtime-data-model"
+  ],
+  "thread": {
+    "id": "thr_unmatched_tool",
+    "model": "deepseek-v4-pro",
+    "mode": "agent",
+    "auto_approve": false
+  },
+  "turn": {
+    "id": "turn_unmatched_tool",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 100,
+      "output_tokens": 20,
+      "cached_tokens": 0,
+      "reasoning_tokens": 5,
+      "prompt_cache_hit_tokens": null,
+      "prompt_cache_miss_tokens": null
+    },
+    "rollback": {
+      "snapshot_available": true,
+      "snapshot_ref": "side-git:turn_unmatched_tool"
+    }
+  },
+  "items": [
+    {
+      "id": "item_tool_call_missing_result",
+      "kind": "tool_call",
+      "status": "completed",
+      "metadata": {
+        "call_id": "call_missing_result",
+        "tool_name": "shell",
+        "result_item_ids": [
+          "item_missing"
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "event": "turn.started",
+      "kind": "turn.started",
+      "thread_id": "thr_unmatched_tool",
+      "turn_id": "turn_unmatched_tool",
+      "payload": {}
+    },
+    {
+      "seq": 2,
+      "event": "turn.completed",
+      "kind": "turn.completed",
+      "thread_id": "thr_unmatched_tool",
+      "turn_id": "turn_unmatched_tool",
+      "payload": {}
+    }
+  ],
+  "side_effects": {
+    "provider_call_executed": false,
+    "tool_execution_replayed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_fixture",
+    "public_safe_example"
+  ]
+}

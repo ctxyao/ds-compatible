@@ -1,0 +1,151 @@
+{
+  "schema_id": "ds-compatible.codewhale-runtime-fixture/v0",
+  "fixture_id": "codewhale-completed-turn-001",
+  "source_refs": [
+    "web://github/Hmbown/CodeWhale/docs/RUNTIME_API.md#runtime-data-model",
+    "web://github/Hmbown/CodeWhale#how-the-harness-works"
+  ],
+  "thread": {
+    "id": "thr_codewhale_public_safe",
+    "model": "deepseek-v4-pro",
+    "mode": "agent",
+    "auto_approve": false,
+    "workspace_hash": "sha256:workspace-redacted"
+  },
+  "turn": {
+    "id": "turn_completed_receipt",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 1200,
+      "output_tokens": 420,
+      "cached_tokens": 800,
+      "reasoning_tokens": 160,
+      "prompt_cache_hit_tokens": 760,
+      "prompt_cache_miss_tokens": 440
+    },
+    "rollback": {
+      "snapshot_available": true,
+      "snapshot_ref": "side-git:turn_completed_receipt"
+    }
+  },
+  "items": [
+    {
+      "id": "item_user_1",
+      "kind": "user_message",
+      "status": "completed",
+      "metadata": {
+        "content_hash": "sha256:user-message-redacted"
+      }
+    },
+    {
+      "id": "item_agent_1",
+      "kind": "agent_message",
+      "status": "completed",
+      "metadata": {
+        "reasoning_block_count": 1,
+        "reasoning_block_hashes": [
+          "sha256:reasoning-block-redacted"
+        ],
+        "raw_reasoning_exported": false,
+        "content_hash": "sha256:agent-message-redacted"
+      }
+    },
+    {
+      "id": "item_tool_call_1",
+      "kind": "tool_call",
+      "status": "completed",
+      "metadata": {
+        "call_id": "call_shell_readonly_1",
+        "tool_name": "shell",
+        "result_item_ids": [
+          "item_command_1"
+        ]
+      }
+    },
+    {
+      "id": "item_command_1",
+      "kind": "command_execution",
+      "status": "completed",
+      "metadata": {
+        "tool_call_item_id": "item_tool_call_1",
+        "exit_code": 0,
+        "stdout_hash": "sha256:stdout-redacted",
+        "writes_detected": false
+      }
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "event": "thread.started",
+      "kind": "thread.started",
+      "thread_id": "thr_codewhale_public_safe",
+      "turn_id": "turn_completed_receipt",
+      "payload": {}
+    },
+    {
+      "seq": 2,
+      "event": "turn.started",
+      "kind": "turn.started",
+      "thread_id": "thr_codewhale_public_safe",
+      "turn_id": "turn_completed_receipt",
+      "payload": {}
+    },
+    {
+      "seq": 3,
+      "event": "approval.required",
+      "kind": "approval.required",
+      "thread_id": "thr_codewhale_public_safe",
+      "turn_id": "turn_completed_receipt",
+      "item_id": "item_tool_call_1",
+      "payload": {
+        "approval_id": "approval_1"
+      }
+    },
+    {
+      "seq": 4,
+      "event": "approval.decided",
+      "kind": "approval.decided",
+      "thread_id": "thr_codewhale_public_safe",
+      "turn_id": "turn_completed_receipt",
+      "item_id": "item_tool_call_1",
+      "payload": {
+        "approval_id": "approval_1",
+        "decision": "allow"
+      }
+    },
+    {
+      "seq": 5,
+      "event": "item.completed",
+      "kind": "item.completed",
+      "thread_id": "thr_codewhale_public_safe",
+      "turn_id": "turn_completed_receipt",
+      "item_id": "item_command_1",
+      "payload": {
+        "kind": "command_execution"
+      }
+    },
+    {
+      "seq": 6,
+      "event": "turn.completed",
+      "kind": "turn.completed",
+      "thread_id": "thr_codewhale_public_safe",
+      "turn_id": "turn_completed_receipt",
+      "payload": {}
+    }
+  ],
+  "side_effects": {
+    "provider_call_executed": false,
+    "tool_execution_replayed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_fixture",
+    "public_safe_example",
+    "proposal_support",
+    "not_adoption_evidence",
+    "not_product_optimization_evidence"
+  ]
+}

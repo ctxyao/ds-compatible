@@ -1,0 +1,83 @@
+{
+  "schema_id": "ds-compatible.real-repo-dry-run/v0",
+  "target": {
+    "target_id": "codex-moon-bridge",
+    "name": "Codex via Moon Bridge",
+    "repo_url": "https://github.com/ZhiYi-R/moon-bridge",
+    "source_url": "https://raw.githubusercontent.com/deepseek-ai/awesome-deepseek-agent/main/docs/codex.md",
+    "guide_url": "https://raw.githubusercontent.com/deepseek-ai/awesome-deepseek-agent/main/docs/codex.md"
+  },
+  "source_refs": [
+    "web://awesome-deepseek-agent/docs/codex.md#moon-bridge",
+    "web://awesome-deepseek-agent/docs/codex.md#responses-endpoint",
+    "web://awesome-deepseek-agent/docs/codex.md#reasoning-pass-through"
+  ],
+  "observed_facts": [
+    "Guide uses Moon Bridge as a forwarding layer from Codex Responses API requests to DeepSeek V4.",
+    "Guide config declares 1M context, 384K max output, DeepSeek V4 extension, and reasoning levels.",
+    "Guide includes a verification curl for Responses API reasoning effort pass-through."
+  ],
+  "checks": [
+    {
+      "name": "reasoning_content_custody",
+      "status": "advisory_gap",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/codex.md#reasoning",
+      "suggestion": "Add a bridge-level receipt showing how Responses reasoning fields map to DeepSeek thinking/reasoning custody without leaking raw reasoning."
+    },
+    {
+      "name": "tool_call_lineage",
+      "status": "advisory_gap",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/codex.md#responses-api",
+      "suggestion": "Add a synthetic Responses tool-call fixture that proves original response item IDs survive the DeepSeek bridge transform."
+    },
+    {
+      "name": "cache_evidence",
+      "status": "not_observed",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/codex.md#moon-bridge-config",
+      "suggestion": "If DeepSeek cache usage is available behind the bridge, expose it as advisory cache evidence; otherwise mark cache evidence unavailable."
+    },
+    {
+      "name": "source_refs_preserved",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/source-refs"
+    },
+    {
+      "name": "rollback_action_boundary",
+      "status": "pass",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/codex.md#backup-config"
+    },
+    {
+      "name": "false_side_effect_boundary",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/no-provider-call"
+    },
+    {
+      "name": "claim_ceiling",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/claim-ceiling"
+    }
+  ],
+  "telemetry": {
+    "baseline_review_seconds": 1620,
+    "conformance_review_seconds": 660,
+    "issue_count": 3,
+    "fix_suggestion_count": 3,
+    "source_refs_preservation_rate": 1.0,
+    "rollback_action_boundary_preserved": true,
+    "maintainer_actionability_score": 0.8
+  },
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "read_only_real_repo_dry_run",
+    "not_external_product_optimization_evidence",
+    "not_adoption_evidence",
+    "not_outreach"
+  ]
+}
+

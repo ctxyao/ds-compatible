@@ -1,0 +1,81 @@
+{
+  "schema_id": "ds-compatible.deepseek-agent-trace/v0",
+  "trace_id": "synthetic-valid-tool-reasoning-custody",
+  "provider": {
+    "name": "deepseek",
+    "api_surface": "openai-compatible",
+    "model": "deepseek-v4-pro",
+    "thinking_mode": true
+  },
+  "runtime_parameters": {
+    "claimed_effective_parameters": []
+  },
+  "source": {
+    "kind": "synthetic",
+    "source_refs": [
+      "doc://deepseek/thinking-mode#tool-call-reasoning-content-custody",
+      "doc://deepseek/tool-calls#strict-schema-subset"
+    ]
+  },
+  "claims": {
+    "cache_observed": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a synthetic offline conformance fixture."
+    },
+    {
+      "role": "user",
+      "content": "Check whether the current integration guide mentions max thinking."
+    },
+    {
+      "role": "assistant",
+      "reasoning_content": "Synthetic reasoning placeholder. Preserve this with the tool call.",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_synthetic_lookup_001",
+          "type": "function",
+          "function": {
+            "name": "read_local_guide_fixture",
+            "arguments": {
+              "guide_id": "deepseek-agent-guide-synthetic"
+            },
+            "strict_schema_profile": "deepseek-supported-subset-v1"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_synthetic_lookup_001",
+      "content": "{\"mentions_max_thinking\": true, \"source_ref\": \"fixture://guide\"}"
+    },
+    {
+      "role": "assistant",
+      "reasoning_content": "Synthetic reasoning placeholder after tool result.",
+      "content": "The synthetic guide fixture mentions max thinking."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 128,
+    "completion_tokens": 64
+  },
+  "memory_mutations": [],
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_strategy",
+    "synthetic_fixture",
+    "proposed_schema",
+    "dry_run_receipt",
+    "public_safe_example"
+  ]
+}
+

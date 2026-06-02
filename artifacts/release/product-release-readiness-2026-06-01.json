@@ -1,0 +1,82 @@
+{
+  "claim_ceiling": [
+    "local product release readiness",
+    "proposal published",
+    "not adoption evidence",
+    "not external product optimization evidence",
+    "not DeepSeek endorsement",
+    "not compatibility certification",
+    "not safety proof"
+  ],
+  "codewhale_negative_results": [
+    {
+      "diagnostic_matched": true,
+      "expected_fragment": "source_event_lineage",
+      "path": "fixtures/codewhale-negative/event_gap.json",
+      "rejected": true
+    },
+    {
+      "diagnostic_matched": true,
+      "expected_fragment": "false_export_side_effect_boundary",
+      "path": "fixtures/codewhale-negative/live_side_effect_replayed.json",
+      "rejected": true
+    },
+    {
+      "diagnostic_matched": true,
+      "expected_fragment": "raw_reasoning_not_exported",
+      "path": "fixtures/codewhale-negative/raw_reasoning_exported.json",
+      "rejected": true
+    },
+    {
+      "diagnostic_matched": true,
+      "expected_fragment": "tool_lineage",
+      "path": "fixtures/codewhale-negative/unmatched_tool_call.json",
+      "rejected": true
+    }
+  ],
+  "failures": [],
+  "metrics": {
+    "codewhale_negative_diagnostic_rate": 1.0,
+    "codewhale_negative_rejection_rate": 1.0,
+    "codewhale_positive_fixture_pass_rate": 1.0,
+    "package_artifact_count": 3,
+    "product_proxy_actionability_score": 0.84,
+    "product_proxy_review_time_reduction_rate": 0.6071,
+    "real_repo_fix_suggestion_count": 11,
+    "real_repo_issue_count": 11,
+    "real_repo_mean_actionability_score": 0.82,
+    "real_repo_target_count": 4,
+    "synthetic_diagnostic_localization_rate": 1.0,
+    "synthetic_invariant_coverage_rate": 1.0,
+    "synthetic_negative_rejection_rate": 1.0,
+    "synthetic_positive_pass_rate": 1.0
+  },
+  "next_actions_allowed": [
+    "publish local package or repository snapshot",
+    "prepare local CodeWhale protocol fixture documentation",
+    "monitor issue #2556 without posting follow-up unless a new gate passes"
+  ],
+  "next_actions_blocked": [
+    "open target-code PR without maintainer signal",
+    "claim adoption or major significance",
+    "claim real product optimization",
+    "post unprompted follow-up outreach"
+  ],
+  "published_proposal_url": "https://github.com/Hmbown/CodeWhale/issues/2556",
+  "release_status": "ready_for_local_product_release",
+  "schema_id": "ds-compatible.product-release-gate/v0",
+  "ship_criteria": {
+    "external_adoption_claim_allowed": false,
+    "external_product_optimization_claim_allowed": false,
+    "local_package_built": true,
+    "memory_backend_written": false,
+    "offline_default_path": true,
+    "provider_calls_executed": false,
+    "publication_or_outreach_beyond_recorded_issue": false,
+    "target_code_pr_allowed": false,
+    "target_files_written": false,
+    "tool_execution_replayed": false
+  },
+  "status": "pass",
+  "version": "0.1.0"
+}

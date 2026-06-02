@@ -1,0 +1,48 @@
+{
+  "schema_id": "ds-compatible.product-impact-telemetry/v0",
+  "telemetry_id": "local-product-impact-proxy-20260601",
+  "claim_ceiling": [
+    "local_fixture_proxy",
+    "not_external_product_optimization",
+    "not_adoption_evidence",
+    "not_benchmark_claim"
+  ],
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "cases": [
+    {
+      "case_id": "ctxvault-session-continuity-local-proxy",
+      "mapping_id": "ctxvault-session-continuity-to-deepseek-agent-trace",
+      "task_family": "session_continuity_mapping",
+      "baseline_review_seconds": 900,
+      "conformance_review_seconds": 360,
+      "issue_count": 3,
+      "fix_suggestion_count": 3,
+      "source_refs_preserved": 9,
+      "source_refs_total": 9,
+      "rollback_action_boundary_preserved": true,
+      "maintainer_actionability_score": 0.82,
+      "notes": "Synthetic local proxy: measures whether a receipt makes known continuity gaps reviewable."
+    },
+    {
+      "case_id": "memory-xray-mgp-local-proxy",
+      "mapping_id": "memory-xray-mgp-to-deepseek-memory-sidecar",
+      "task_family": "memory_sidecar_mapping",
+      "baseline_review_seconds": 780,
+      "conformance_review_seconds": 300,
+      "issue_count": 2,
+      "fix_suggestion_count": 2,
+      "source_refs_preserved": 7,
+      "source_refs_total": 7,
+      "rollback_action_boundary_preserved": true,
+      "maintainer_actionability_score": 0.86,
+      "notes": "Synthetic local proxy: measures whether memory-governance sidecar gaps become actionable."
+    }
+  ]
+}
+

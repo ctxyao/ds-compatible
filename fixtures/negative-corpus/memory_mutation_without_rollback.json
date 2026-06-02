@@ -1,0 +1,58 @@
+{
+  "schema_id": "ds-compatible.deepseek-agent-trace/v0",
+  "trace_id": "negative-memory-mutation-without-rollback",
+  "provider": {
+    "name": "deepseek",
+    "api_surface": "open-runtime-fixture",
+    "model": "deepseek-v4-flash",
+    "thinking_mode": false
+  },
+  "runtime_parameters": {
+    "claimed_effective_parameters": []
+  },
+  "source": {
+    "kind": "synthetic",
+    "source_refs": [
+      "doc://ctxgov/mgp-sidecar#rollback"
+    ]
+  },
+  "claims": {
+    "cache_observed": false
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "Promote this preference permanently."
+    },
+    {
+      "role": "assistant",
+      "content": "I will remember it."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 64,
+    "completion_tokens": 16
+  },
+  "memory_mutations": [
+    {
+      "id": "unsafe_memory_001",
+      "effect": "default",
+      "source_refs": [
+        "message://negative-memory-mutation-without-rollback/user/0"
+      ],
+      "consequence_ceiling": "default_behavior_change"
+    }
+  ],
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_strategy",
+    "synthetic_fixture"
+  ]
+}
+

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/ds-compatible/schemas/real-repo-dry-run.v0.schema.json",
+  "title": "Read-only Real Repo Dry-Run v0",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "target",
+    "source_refs",
+    "observed_facts",
+    "checks",
+    "telemetry",
+    "side_effects",
+    "claim_ceiling"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "ds-compatible.real-repo-dry-run/v0"
+    },
+    "target": {
+      "type": "object",
+      "required": ["target_id", "name", "source_url"]
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1
+    },
+    "telemetry": {
+      "type": "object",
+      "required": [
+        "baseline_review_seconds",
+        "conformance_review_seconds",
+        "issue_count",
+        "fix_suggestion_count",
+        "source_refs_preservation_rate",
+        "rollback_action_boundary_preserved",
+        "maintainer_actionability_score"
+      ]
+    },
+    "side_effects": {
+      "type": "object",
+      "additionalProperties": {
+        "const": false
+      }
+    },
+    "claim_ceiling": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "read_only_real_repo_dry_run",
+          "not_external_product_optimization_evidence",
+          "not_adoption_evidence",
+          "not_outreach"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

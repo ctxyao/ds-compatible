@@ -1,0 +1,73 @@
+{
+  "claim_ceiling": [
+    "proposal published",
+    "readiness packet only",
+    "not adoption evidence",
+    "not external product optimization evidence",
+    "not DeepSeek endorsement",
+    "not compatibility certification"
+  ],
+  "drafts": [
+    "artifacts/drafts/README.md",
+    "artifacts/drafts/claude-code-deepseek-anthropic-dry-run-note.md",
+    "artifacts/drafts/codex-moon-bridge-dry-run-note.md",
+    "artifacts/drafts/deepseek-tui-dry-run-note.md",
+    "artifacts/drafts/reasonix-dry-run-note.md"
+  ],
+  "generated_at": "2026-06-02T00:31:00.186639Z",
+  "local_gates": {
+    "benchmark_status": "pass",
+    "draft_count": 5,
+    "publication_status": "published",
+    "published_issue_url": "https://github.com/Hmbown/CodeWhale/issues/2556",
+    "real_repo_dry_run_status": "pass"
+  },
+  "metrics": {
+    "real_repo_fix_suggestion_count": 11,
+    "real_repo_issue_count": 11,
+    "real_repo_mean_actionability_score": 0.82,
+    "real_repo_mean_review_time_reduction_rate": 0.6157,
+    "real_repo_target_count": 4,
+    "synthetic_diagnostic_localization_rate": 1.0,
+    "synthetic_invariant_coverage_rate": 1.0,
+    "synthetic_negative_rejection_rate": 1.0,
+    "synthetic_positive_pass_rate": 1.0
+  },
+  "next_recommended_slice": "Monitor CodeWhale issue #2556 and prepare local protocol fixture/receipt-builder design only. No target-code PR or follow-up outreach without maintainer signal and a new owner gate.",
+  "schema_id": "ds-compatible.deepseek-ecosystem-readiness-packet/v0",
+  "status": "proposal_published_monitoring",
+  "target_priority": [
+    {
+      "rank": 1,
+      "reason": "Strongest fit: native runtime API, durable thread/turn/item model, tool execution, cache telemetry, and explicit mode boundaries.",
+      "recommended_action": "Proposal issue published for CodeWhale; wait for maintainer fit signal before any target-code PR or follow-up outreach.",
+      "target_id": "deepseek-tui"
+    },
+    {
+      "rank": 2,
+      "reason": "Strong fit: cache-first loop and automatic tool-call repair are directly aligned with conformance receipts.",
+      "recommended_action": "Prepare a local-only issue draft about tool-call repair lineage and cache evidence receipts.",
+      "target_id": "reasonix"
+    },
+    {
+      "rank": 3,
+      "reason": "High leverage bridge surface, but transformation semantics require careful source recheck before outreach.",
+      "recommended_action": "Keep as second-wave dry-run until bridge-specific tool-call fixture exists.",
+      "target_id": "codex-moon-bridge"
+    },
+    {
+      "rank": 4,
+      "reason": "Guide-level fit rather than target repo fit; best used after one native DeepSeek project validates the receipt shape.",
+      "recommended_action": "Do not start here unless the goal is guide documentation only.",
+      "target_id": "claude-code-deepseek-anthropic"
+    }
+  ],
+  "user_approval_required_for": [
+    "opening follow-up external issue",
+    "posting unprompted follow-up comment",
+    "opening pull request",
+    "posting to awesome-deepseek-agent",
+    "claiming real product optimization",
+    "claiming adoption or major significance"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_id": "ds-compatible.publication-receipt/v0",
+  "published_at": "2026-06-02T00:25:55Z",
+  "local_date": "2026-06-01",
+  "repository": "Hmbown/CodeWhale",
+  "issue_number": 2556,
+  "issue_url": "https://github.com/Hmbown/CodeWhale/issues/2556",
+  "title": "Proposal: read-only conformance receipt export for runtime thread/turn replay",
+  "publication_type": "github_issue",
+  "publication_scope": [
+    "docs-first maintainer proposal",
+    "read-only receipt export proposal",
+    "no target repository code mutation",
+    "no provider call",
+    "no target tool execution"
+  ],
+  "preflight_gates": [
+    "check_outreach_packet: pass",
+    "check_launch_readiness: pass",
+    "check_strategy_confidence: pass",
+    "unittest validator/benchmark/real_repo: pass",
+    "py_compile: pass"
+  ],
+  "claim_ceiling": [
+    "proposal published",
+    "not adoption evidence",
+    "not product optimization evidence",
+    "not DeepSeek endorsement",
+    "not compatibility certification",
+    "not safety proof"
+  ],
+  "rollback": [
+    "If maintainers reject scope, close or update the issue without claiming adoption.",
+    "Do not open a code PR unless maintainers request or approve the direction.",
+    "If source assumptions drift, supersede with a new source-recheck receipt before further outreach."
+  ]
+}

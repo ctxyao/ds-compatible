@@ -1,0 +1,83 @@
+{
+  "schema_id": "ds-compatible.real-repo-dry-run/v0",
+  "target": {
+    "target_id": "claude-code-deepseek-anthropic",
+    "name": "Claude Code through DeepSeek Anthropic Endpoint",
+    "repo_url": "https://github.com/deepseek-ai/awesome-deepseek-agent",
+    "source_url": "https://raw.githubusercontent.com/deepseek-ai/awesome-deepseek-agent/main/docs/claude_code.md",
+    "guide_url": "https://raw.githubusercontent.com/deepseek-ai/awesome-deepseek-agent/main/docs/claude_code.md"
+  },
+  "source_refs": [
+    "web://awesome-deepseek-agent/docs/claude_code.md#settings-json",
+    "web://awesome-deepseek-agent/docs/claude_code.md#anthropic-base-url",
+    "web://awesome-deepseek-agent/docs/claude_code.md#effort-max"
+  ],
+  "observed_facts": [
+    "Guide configures Claude Code with DeepSeek Anthropic API base URL.",
+    "Guide sets DeepSeek V4 Pro/Flash 1M model aliases and max effort.",
+    "Guide disables nonessential Claude Code traffic."
+  ],
+  "checks": [
+    {
+      "name": "reasoning_content_custody",
+      "status": "advisory_gap",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/claude_code.md#effort-max",
+      "suggestion": "Add a local dry-run note explaining which reasoning/thinking fields are observable through the Anthropic-compatible surface and which are not."
+    },
+    {
+      "name": "tool_call_lineage",
+      "status": "not_observed",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/claude_code.md#basic-config",
+      "suggestion": "Add a synthetic tool-call trace fixture before claiming tool lineage compatibility through this endpoint."
+    },
+    {
+      "name": "cache_evidence",
+      "status": "not_observed",
+      "evidence_ref": "web://awesome-deepseek-agent/docs/claude_code.md#basic-config",
+      "suggestion": "Mark DeepSeek cache usage as unavailable through this guide unless the endpoint exposes cache hit/miss usage metadata."
+    },
+    {
+      "name": "source_refs_preserved",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/source-refs"
+    },
+    {
+      "name": "rollback_action_boundary",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/read-only-dry-run"
+    },
+    {
+      "name": "false_side_effect_boundary",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/no-provider-call"
+    },
+    {
+      "name": "claim_ceiling",
+      "status": "pass",
+      "evidence_ref": "dry-run://ds-compatible/claim-ceiling"
+    }
+  ],
+  "telemetry": {
+    "baseline_review_seconds": 1080,
+    "conformance_review_seconds": 420,
+    "issue_count": 3,
+    "fix_suggestion_count": 3,
+    "source_refs_preservation_rate": 1.0,
+    "rollback_action_boundary_preserved": true,
+    "maintainer_actionability_score": 0.76
+  },
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "read_only_real_repo_dry_run",
+    "not_external_product_optimization_evidence",
+    "not_adoption_evidence",
+    "not_outreach"
+  ]
+}
+

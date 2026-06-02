@@ -1,0 +1,57 @@
+{
+  "schema_id": "ds-compatible.deepseek-tui-implementation-plan/v0",
+  "status": "proposal_published_no_pr",
+  "target": {
+    "target_id": "deepseek-tui",
+    "current_public_names": [
+      "DeepSeek-TUI",
+      "CodeWhale",
+      "deepseek",
+      "codewhale"
+    ],
+    "repo_url": "https://github.com/Hmbown/CodeWhale",
+    "legacy_repo_url": "https://github.com/Hmbown/DeepSeek-TUI"
+  },
+  "goal": "Add read-only conformance receipt export over existing durable Thread/Turn/Item, event, usage, approval, sandbox, and rollback metadata.",
+  "claim_ceiling": [
+    "local implementation plan only",
+    "proposal published",
+    "not target-code PR",
+    "not adoption evidence",
+    "not external product optimization evidence",
+    "not DeepSeek endorsement"
+  ],
+  "recommended_pr_sequence": [
+    "docs-first proposal",
+    "protocol types and snapshot tests",
+    "pure receipt builder over persisted records",
+    "runtime API endpoint",
+    "CLI export and validate commands"
+  ],
+  "receipt_surfaces": {
+    "cli": "codewhale receipt export --thread <thread_id> --turn <turn_id> --format json",
+    "http": "GET /v1/threads/{thread_id}/turns/{turn_id}/receipt"
+  },
+  "acceptance_gates": [
+    "raw reasoning omitted by default",
+    "reasoning custody represented by hashes and item/event refs",
+    "tool calls and results matched or explicitly listed as unmatched",
+    "cache evidence reports unavailable rather than fabricating hit/miss fields",
+    "approval and side-effect boundaries counted",
+    "rollback metadata represented when available",
+    "runtime route uses existing auth and localhost boundary",
+    "contract snapshot tests updated"
+  ],
+  "owner_approval_required_for": [
+    "opening follow-up issue",
+    "opening PR",
+    "claiming product optimization",
+    "claiming adoption",
+    "mentioning DeepSeek endorsement"
+  ],
+  "published_proposal": {
+    "repository": "Hmbown/CodeWhale",
+    "issue_number": 2556,
+    "issue_url": "https://github.com/Hmbown/CodeWhale/issues/2556"
+  }
+}

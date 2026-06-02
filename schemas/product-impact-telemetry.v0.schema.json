@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/ds-compatible/schemas/product-impact-telemetry.v0.schema.json",
+  "title": "Local Product Impact Telemetry v0",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "telemetry_id",
+    "claim_ceiling",
+    "side_effects",
+    "cases"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "ds-compatible.product-impact-telemetry/v0"
+    },
+    "telemetry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_ceiling": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "local_fixture_proxy",
+          "not_external_product_optimization",
+          "not_adoption_evidence",
+          "not_benchmark_claim"
+        ]
+      }
+    },
+    "side_effects": {
+      "type": "object",
+      "additionalProperties": {
+        "const": false
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "mapping_id",
+          "baseline_review_seconds",
+          "conformance_review_seconds",
+          "issue_count",
+          "fix_suggestion_count",
+          "source_refs_preserved",
+          "source_refs_total",
+          "rollback_action_boundary_preserved",
+          "maintainer_actionability_score"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}
+

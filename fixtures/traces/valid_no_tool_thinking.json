@@ -1,0 +1,58 @@
+{
+  "schema_id": "ds-compatible.deepseek-agent-trace/v0",
+  "trace_id": "synthetic-valid-no-tool-thinking",
+  "provider": {
+    "name": "deepseek",
+    "api_surface": "openai-compatible",
+    "model": "deepseek-v4-pro",
+    "thinking_mode": true
+  },
+  "runtime_parameters": {
+    "claimed_effective_parameters": []
+  },
+  "source": {
+    "kind": "synthetic",
+    "source_refs": [
+      "doc://deepseek/thinking-mode#reasoning-content",
+      "doc://deepseek/v4-report#model-family"
+    ]
+  },
+  "claims": {
+    "cache_observed": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a synthetic offline conformance fixture."
+    },
+    {
+      "role": "user",
+      "content": "Summarize the release gate without executing any tools."
+    },
+    {
+      "role": "assistant",
+      "reasoning_content": "Synthetic reasoning placeholder for custody tests only.",
+      "content": "The release gate remains offline and claim-bounded."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 64,
+    "completion_tokens": 32
+  },
+  "memory_mutations": [],
+  "side_effects": {
+    "live_provider_call_executed": false,
+    "real_tool_executed": false,
+    "target_files_written": false,
+    "memory_backend_written": false,
+    "publication_or_outreach": false
+  },
+  "claim_ceiling": [
+    "local_strategy",
+    "synthetic_fixture",
+    "proposed_schema",
+    "dry_run_receipt",
+    "public_safe_example"
+  ]
+}
+
