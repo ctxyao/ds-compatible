@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+import zipfile
 from pathlib import Path
 
 from ds_agent_conformance.benchmark import run_benchmark
@@ -40,6 +41,16 @@ REQUIRED_PACKAGE_ARTIFACTS = [
     "dist/ds_compatible-0.1.0-py3-none-any.whl",
     "dist/ds-compatible-0.1.0.tar.gz",
     "dist/ds-compatible-0.1.0-release-bundle.tar.gz",
+]
+REQUIRED_WHEEL_DATA = [
+    "ds_agent_conformance/data/fixtures/product-impact/local_product_impact_telemetry.json",
+    "ds_agent_conformance/data/fixtures/codewhale/valid_completed_turn.json",
+    "ds_agent_conformance/data/fixtures/codewhale-negative/event_gap.json",
+    "ds_agent_conformance/data/schemas/codewhale-runtime-fixture.v0.schema.json",
+    "ds_agent_conformance/data/artifacts/release/release-manifest-0.1.0.json",
+    "ds_agent_conformance/data/artifacts/outreach/publication-receipt-2026-06-01.json",
+    "ds_agent_conformance/data/artifacts/source-recheck/deepseek-tui-2026-06-01.json",
+    "ds_agent_conformance/data/artifacts/ecosystem-packet/readiness-packet.json",
 ]
 EXPECTED_CODEWHALE_NEGATIVE_FRAGMENTS = {
     "event_gap.json": "source_event_lineage",
@@ -96,6 +107,13 @@ def main() -> int:
                 failures.append(f"checksum mismatch for {artifact_path}")
             if path.stat().st_size != expected.get("bytes"):
                 failures.append(f"byte size mismatch for {artifact_path}")
+    wheel_path = ROOT / "dist" / "ds_compatible-0.1.0-py3-none-any.whl"
+    if wheel_path.exists():
+        with zipfile.ZipFile(wheel_path) as wheel:
+            wheel_names = set(wheel.namelist())
+        missing_wheel_data = sorted(set(REQUIRED_WHEEL_DATA) - wheel_names)
+        if missing_wheel_data:
+            failures.append(f"wheel missing package data: {missing_wheel_data}")
 
     codewhale_positive = build_codewhale_receipt(
         load_json(ROOT / "fixtures" / "codewhale" / "valid_completed_turn.json")
@@ -179,6 +197,7 @@ def main() -> int:
                 len(codewhale_negative_results),
             ),
             "package_artifact_count": len(REQUIRED_PACKAGE_ARTIFACTS) - len(missing_packages),
+            "wheel_data_file_count": len(REQUIRED_WHEEL_DATA),
         },
         "codewhale_negative_results": codewhale_negative_results,
         "ship_criteria": {

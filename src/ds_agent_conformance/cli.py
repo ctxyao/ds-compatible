@@ -24,7 +24,17 @@ from ds_agent_conformance.validator import (
 )
 
 
-ROOT = Path(__file__).resolve().parents[2]
+def _default_root() -> Path:
+    source_root = Path(__file__).resolve().parents[2]
+    if (source_root / "fixtures").exists():
+        return source_root
+    packaged_root = Path(__file__).resolve().parent / "data"
+    if (packaged_root / "fixtures").exists():
+        return packaged_root
+    return source_root
+
+
+ROOT = _default_root()
 EXAMPLE_ROOT = ROOT / "fixtures"
 
 

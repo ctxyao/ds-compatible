@@ -61,6 +61,19 @@ def _build_wheel(version: str) -> Path:
     for path in sorted((ROOT / "src" / MODULE).glob("*.py")):
         arcname = f"{MODULE}/{path.name}"
         files.append((arcname, path.read_bytes()))
+    for directory in (
+        "fixtures",
+        "schemas",
+        "artifacts/release",
+        "artifacts/outreach",
+        "artifacts/source-recheck",
+        "artifacts/ecosystem-packet",
+    ):
+        for path in sorted((ROOT / directory).rglob("*")):
+            if path.is_file():
+                rel = path.relative_to(ROOT)
+                arcname = f"{MODULE}/data/{rel}"
+                files.append((arcname, path.read_bytes()))
 
     metadata = "\n".join(
         [
