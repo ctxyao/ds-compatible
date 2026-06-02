@@ -1,0 +1,63 @@
+{
+  "schema_id": "ds-compatible.github-publication-receipt/v0",
+  "published_at": "2026-06-02T02:57:34Z",
+  "repository": {
+    "full_name": "ctxyao/ds-compatible",
+    "html_url": "https://github.com/ctxyao/ds-compatible",
+    "visibility": "public",
+    "default_branch": "main"
+  },
+  "release": {
+    "id": 332873456,
+    "tag_name": "v0.1.0",
+    "html_url": "https://github.com/ctxyao/ds-compatible/releases/tag/v0.1.0",
+    "draft": false,
+    "prerelease": false
+  },
+  "assets": [
+    {
+      "name": "ds_compatible-0.1.0-py3-none-any.whl",
+      "bytes": 58954,
+      "digest": "sha256:3802c57cd145f09996651708f4eb5655924bdf2b77b430cee6e9153d10483336",
+      "download_url": "https://github.com/ctxyao/ds-compatible/releases/download/v0.1.0/ds_compatible-0.1.0-py3-none-any.whl"
+    },
+    {
+      "name": "ds-compatible-0.1.0.tar.gz",
+      "bytes": 64782,
+      "digest": "sha256:d58f01ddc71a370de9c4de2672af8f1f295fec282f7ec6d6f356642678964c1f",
+      "download_url": "https://github.com/ctxyao/ds-compatible/releases/download/v0.1.0/ds-compatible-0.1.0.tar.gz"
+    },
+    {
+      "name": "ds-compatible-0.1.0-release-bundle.tar.gz",
+      "bytes": 182469,
+      "digest": "sha256:89b37c6a54436bdc8dde7c17ff9ae03c4050344a3345783c27a8f661cea39232",
+      "download_url": "https://github.com/ctxyao/ds-compatible/releases/download/v0.1.0/ds-compatible-0.1.0-release-bundle.tar.gz"
+    },
+    {
+      "name": "package-checksums-0.1.0.json",
+      "bytes": 810,
+      "digest": "sha256:8fc1bdca3bfb4b42c8d9b9098281dcda1d9d34e06a70cd3c2374e699dd79105a",
+      "download_url": "https://github.com/ctxyao/ds-compatible/releases/download/v0.1.0/package-checksums-0.1.0.json"
+    }
+  ],
+  "source_context": {
+    "codewhale_proposal_issue": "https://github.com/Hmbown/CodeWhale/issues/2556"
+  },
+  "claim_ceiling": [
+    "public repository publication",
+    "github release publication",
+    "not adoption evidence",
+    "not external product optimization evidence",
+    "not DeepSeek endorsement",
+    "not compatibility certification",
+    "not safety proof",
+    "not major-significance evidence"
+  ],
+  "next_actions_blocked_without_new_gate": [
+    "target-code PR",
+    "follow-up outreach comment",
+    "adoption claim",
+    "real product optimization claim",
+    "DeepSeek endorsement claim"
+  ]
+}

@@ -7,6 +7,10 @@ and not an adoption claim. The default path does not call providers, execute
 tools, write target files, write memory backends, publish artifacts, or perform
 outreach.
 
+Public repository: https://github.com/ctxyao/ds-compatible
+
+Latest release: https://github.com/ctxyao/ds-compatible/releases/tag/v0.1.0
+
 ## Week 1 Gate
 
 Validate synthetic traces and produce receipt JSON:
@@ -134,6 +138,7 @@ Release artifacts:
 
 - `docs/release-notes-v0.1.0.md`
 - `artifacts/release/release-manifest-0.1.0.json`
+- `artifacts/release/github-publication-receipt-2026-06-01.json`
 
 ## Strategy Confidence Gate
 
